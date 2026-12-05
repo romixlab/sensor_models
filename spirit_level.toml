@@ -81,3 +81,9 @@ known = [
   "ToF",
 ]
 reason = "the defaults this repository uses, plus the sensor and generator names its readers know"
+
+# The crates are meant for crates.io but are not released yet; badges would link to pages that do not exist
+[lints.readme-badges]
+level = "allow"
+reason = "crates not on crates.io yet: add the crate badges with the first release"
+expires = "2027-06-30"

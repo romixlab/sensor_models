@@ -2,7 +2,6 @@
 name = "sensor_models_encoder"
 description = "Wheel encoder model for robot simulators: counts from a true wheel angle"
 readme = "README.md"
-publish = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -2,7 +2,6 @@
 name = "sensor_models_range"
 description = "Rangefinder model for robot simulators: distance noise growing with distance, range limits and quantisation"
 readme = "README.md"
-publish = false
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
