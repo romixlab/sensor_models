@@ -1,0 +1,18 @@
+[package]
+name = "sensor_models_encoder"
+description = "Wheel encoder model for robot simulators: counts from a true wheel angle"
+readme = "README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Radian for the wheel angle, Second for the time step
+exact_units = { workspace = true, features = ["angle", "time"] }
+libm.workspace = true
+
+[lints]
+workspace = true

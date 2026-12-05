@@ -40,4 +40,16 @@ Status: done, partial, bug, planned, idea. IDs are stable: never renumbered or r
 
 ## Wheel encoder (`ENC`)
 
+- **ENC-1 counts-from-angle** (done)
+  - `WheelEncoder::sample(truth, dt)`: the count is the unwrapped wheel angle in steps of a turn over
+    `counts_per_turn`, rounded down, with the change since the previous sample.
+  - `angle_of(count)` gives the angle where a count begins.
+  - Where: `crates/sensor_models_encoder/`.
+  - Tested: `the_count_is_the_angle_in_whole_steps_rounded_down`, `delta_is_the_change_since_the_previous_sample`,
+    `angle_of_gives_the_lower_edge_of_a_count`.
+- **ENC-2 count-noise** (planned)
+  - Missed and extra counts drawn from a `NoiseSource`, and edge jitter near a step's boundary.
+- **ENC-3 counter-width** (idea)
+  - A hardware counter of 16 or 32 bits that wraps, as a firmware reads it.
+
 ## Inertial measurement unit (`IMU`)

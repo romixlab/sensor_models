@@ -11,6 +11,7 @@ A model turns a true value from the simulator, such as a distance or a yaw rate,
 | Crate | What it models |
 |---|---|
 | [`sensor_models_noise`](crates/sensor_models_noise) | Seeded noise streams, one per sensor channel |
+| [`sensor_models_encoder`](crates/sensor_models_encoder) | Wheel encoders: counts from a wheel angle |
 | [`sensor_models_range`](crates/sensor_models_range) | Rangefinders: noise growing with distance, range limits, resolution |
 
 ## Reproducible noise

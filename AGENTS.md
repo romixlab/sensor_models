@@ -17,6 +17,7 @@ sensor_models holds reusable sensor models for robot simulators. Each model turn
 |---|---|
 | `crates/sensor_models_noise/` | `NoiseSource`: a seeded PCG32 stream per channel, uniform and Gaussian draws |
 | `crates/sensor_models_range/` | `RangeFinder`: distance noise growing with distance, range limits, quantisation |
+| `crates/sensor_models_encoder/` | `WheelEncoder`: counts from a wheel angle |
 | `crates/sensor_models_testkit/` | Test helpers (sample statistics); not published |
 
 ## The shape of a model
