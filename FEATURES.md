@@ -53,3 +53,23 @@ Status: done, partial, bug, planned, idea. IDs are stable: never renumbered or r
   - A hardware counter of 16 or 32 bits that wraps, as a firmware reads it.
 
 ## Inertial measurement unit (`IMU`)
+
+- **IMU-1 gyroscope** (done)
+  - `Gyroscope::sample(truth, dt)`: one axis, the truth plus a constant bias, white noise and quantisation.
+  - The bias is the noise stream's first draw, uniform within `±bias_max`, and stays for the whole run.
+  - White noise from a density in (rad/s)/√Hz: a sample over `dt` has σ = density / √dt.
+  - Where: `crates/sensor_models_imu/`.
+  - Tested: `without_noise_the_bias_stays_constant_over_a_run`, `the_bias_lies_within_bias_max_and_differs_by_seed`,
+    `the_noise_sigma_is_the_density_over_the_root_of_dt`, `readings_are_multiples_of_the_resolution`.
+- **IMU-2 accelerometer** (done)
+  - `Accelerometer::sample(truth, dt)`: one axis, white noise from a density in (m/s²)/√Hz and quantisation.
+  - Where: `crates/sensor_models_imu/`.
+  - Tested: `the_noise_sigma_is_the_density_over_the_root_of_dt`, `readings_are_multiples_of_the_resolution`.
+- **IMU-3 bias-instability** (planned)
+  - A bias that wanders during a run: a random walk or a first-order Gauss-Markov process from the noise stream.
+- **IMU-4 full-scale-range** (planned)
+  - Readings saturate at the sensor's full-scale range.
+- **IMU-5 scale-factor-and-alignment** (idea)
+  - Scale factor error, cross-axis sensitivity and misalignment for a three-axis unit.
+- **IMU-6 accelerometer-bias** (planned)
+  - A seeded constant bias for the accelerometer, as the gyroscope has.

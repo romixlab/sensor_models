@@ -1,0 +1,22 @@
+[package]
+name = "sensor_models_imu"
+description = "IMU models for robot simulators: a gyroscope with a seeded constant bias and an accelerometer, both with white noise and quantisation"
+readme = "README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# AngularVelocity for the gyroscope, Acceleration for the accelerometer, Second for the time step
+exact_units = { workspace = true, features = ["angle", "mechanical", "time"] }
+libm.workspace = true
+sensor_models_noise.workspace = true
+
+[dev-dependencies]
+sensor_models_testkit.workspace = true
+
+[lints]
+workspace = true

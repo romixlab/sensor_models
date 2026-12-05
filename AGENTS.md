@@ -18,6 +18,7 @@ sensor_models holds reusable sensor models for robot simulators. Each model turn
 | `crates/sensor_models_noise/` | `NoiseSource`: a seeded PCG32 stream per channel, uniform and Gaussian draws |
 | `crates/sensor_models_range/` | `RangeFinder`: distance noise growing with distance, range limits, quantisation |
 | `crates/sensor_models_encoder/` | `WheelEncoder`: counts from a wheel angle |
+| `crates/sensor_models_imu/` | `Gyroscope` and `Accelerometer`: bias, white noise, quantisation |
 | `crates/sensor_models_testkit/` | Test helpers (sample statistics); not published |
 
 ## The shape of a model
@@ -49,6 +50,6 @@ just install    # a library: builds the workspace with the deploy profile, nothi
 - Edition 2024, toolchain pinned in `rust-toolchain.toml`. Dependencies come from `[workspace.dependencies]`; every crate has `[lints] workspace = true`.
 - Every library crate is `#![no_std]` without allocation. No unsafe code.
 - Tests: one integration-test binary per crate, `tests/it/main.rs`. Statistical tests use fixed seeds and enough samples that the tolerance is several standard errors wide.
-- Units last in names of plain numbers (`noise_density_rad_per_s_per_sqrt_hz`). Values with an `exact_units` type carry no suffix.
+- Quantities carry an `exact_units` type, compound units included (`Per<AngularVelocity, Sqrt<Hertz>>`), and no unit suffix. A plain number has its unit last in its name (`step_m`).
 - Commits: `type(scope): change`, imperative, 60 characters at most, a `Tested:` line in the body.
 - Public repository: neutral wording in code, docs and commits.
