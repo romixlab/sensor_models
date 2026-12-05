@@ -10,8 +10,11 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/romixlab/sensor_models"
 
 [workspace.dependencies]
+# units in the types of configs, truths and readings, by git, pinned by Cargo.lock (`cargo update -p exact_units`)
+exact_units = { git = "https://github.com/romixlab/exact_units", default-features = false }
 # float transcendentals with the same bits on every target, so a seed gives the same readings everywhere
 libm = { version = "0.2", default-features = false }
+sensor_models_noise = { path = "crates/sensor_models_noise" }
 # the tests' sample statistics
 sensor_models_testkit = { path = "crates/sensor_models_testkit" }
 

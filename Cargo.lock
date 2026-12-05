@@ -3,6 +3,11 @@
 version = 4
 
 [[package]]
+name = "exact_units"
+version = "0.1.0"
+source = "git+https://github.com/romixlab/exact_units#05a86f5fa2353254b585391a4317f4f8f2274615"
+
+[[package]]
 name = "libm"
 version = "0.2.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -13,6 +18,16 @@ name = "sensor_models_noise"
 version = "0.1.0"
 dependencies = [
  "libm",
+ "sensor_models_testkit",
+]
+
+[[package]]
+name = "sensor_models_range"
+version = "0.1.0"
+dependencies = [
+ "exact_units",
+ "libm",
+ "sensor_models_noise",
  "sensor_models_testkit",
 ]
 

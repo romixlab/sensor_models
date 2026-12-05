@@ -1,0 +1,26 @@
+[package]
+name = "sensor_models_range"
+description = "Rangefinder model for robot simulators: distance noise growing with distance, range limits and quantisation"
+readme = "README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Meter for distances, Ratio for the noise's growth, Second for the time step
+exact_units = { workspace = true, features = [
+  "mechanical",
+  "dimensionless",
+  "time",
+] }
+libm.workspace = true
+sensor_models_noise.workspace = true
+
+[dev-dependencies]
+sensor_models_testkit.workspace = true
+
+[lints]
+workspace = true

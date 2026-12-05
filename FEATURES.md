@@ -22,6 +22,22 @@ Status: done, partial, bug, planned, idea. IDs are stable: never renumbered or r
 
 ## Rangefinder (`RANGE`)
 
+- **RANGE-1 noise-limits-resolution** (done)
+  - `RangeFinder::sample(truth, dt)`: Gaussian noise with σ = a + b·d, rounded to `resolution`, then checked
+    against `range_min` and `range_max`.
+  - Outside the range the reading is `RangeReading::NoReading(TooNear | TooFar)`. The limits apply to the noisy,
+    rounded distance; an infinite truth (nothing hit) reads as too far.
+  - `RangeConfig` is a plain struct of `exact_units` quantities, checked by `RangeFinder::new`.
+  - Where: `crates/sensor_models_range/`.
+  - Tested: `the_noise_is_unbiased_with_sigma_growing_with_distance`, `readings_are_multiples_of_the_resolution`,
+    `outside_the_range_there_is_no_reading`, `invalid_configs_are_refused`.
+- **RANGE-2 beam-cone** (planned)
+  - A beam of a set width: the nearest surface within the cone, from several rays the simulator casts.
+- **RANGE-3 incidence-and-surface** (idea)
+  - Noise and dropouts that depend on the angle of incidence and the surface's reflectivity.
+- **RANGE-4 rate-and-latency** (idea)
+  - The sensor's own measurement rate and latency: a reading of a past truth, held between measurements.
+
 ## Wheel encoder (`ENC`)
 
 ## Inertial measurement unit (`IMU`)

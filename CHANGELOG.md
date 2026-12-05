@@ -8,3 +8,4 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 - Cargo workspace with spirit_level checks, the standard `just` recipes and CI running `just lint` and `just test`.
 - `sensor_models_noise`: seeded PCG32 noise streams per sensor channel, uniform and Gaussian draws (NOISE-1).
+- `sensor_models_range`: rangefinder with distance-dependent noise, range limits and resolution (RANGE-1).
