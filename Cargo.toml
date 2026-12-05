@@ -12,6 +12,8 @@ repository = "https://github.com/romixlab/sensor_models"
 [workspace.dependencies]
 # float transcendentals with the same bits on every target, so a seed gives the same readings everywhere
 libm = { version = "0.2", default-features = false }
+# the tests' sample statistics
+sensor_models_testkit = { path = "crates/sensor_models_testkit" }
 
 [workspace.lints.rust]
 # no crate here needs unsafe code

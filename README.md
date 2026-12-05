@@ -10,6 +10,7 @@ A model turns a true value from the simulator, such as a distance or a yaw rate,
 
 | Crate | What it models |
 |---|---|
+| [`sensor_models_noise`](crates/sensor_models_noise) | Seeded noise streams, one per sensor channel |
 
 ## Reproducible noise
 

@@ -1,0 +1,19 @@
+[package]
+name = "sensor_models_noise"
+description = "Seeded, deterministic noise streams for sensor models: one stream per channel, uniform and Gaussian draws"
+readme = "README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+libm.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+sensor_models_testkit.workspace = true
