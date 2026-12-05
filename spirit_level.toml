@@ -1,0 +1,83 @@
+# spirit_level configuration: https://github.com/romixlab/spirit_level (book: configuration)
+extends = ["small-workspace", "ai"]
+
+# Override a lint: a level and/or parameters, always with a reason, optionally an expiry.
+# [lints.crate-lines]
+# level = "deny"
+# reason = "why"
+# expires = "2027-06-30"
+
+# rustfmt and Clippy run inside spl check, so just lint and CI are one command and one report
+[lints.rustfmt-unformatted]
+level = "deny"
+reason = "one formatting for the workspace"
+
+[lints.clippy-build]
+level = "deny"
+reason = "warnings are fixed, not collected"
+args = ["--workspace", "--all-targets"]
+
+[lints.clippy-correctness]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-suspicious]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-style]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-complexity]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-perf]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-pedantic]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-nursery]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-restriction]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.clippy-cargo]
+level = "deny"
+reason = "the workspace lint table turns these on; a finding fails the check as clippy -D warnings did"
+
+[lints.abbreviation-first-use]
+known = [
+  "AI",
+  "API",
+  "CI",
+  "CLI",
+  "CPU",
+  "ID",
+  "JSON",
+  "OK",
+  "OS",
+  "PC",
+  "PR",
+  "README",
+  "SDK",
+  "TOML",
+  "UI",
+  "URL",
+  "USB",
+  "UTF",
+  "IMU",
+  "MIT",
+  "PCG",
+  "FNV",
+  "LCG",
+  "ToF",
+]
+reason = "the defaults this repository uses, plus the sensor and generator names its readers know"

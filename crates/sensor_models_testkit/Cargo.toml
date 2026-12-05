@@ -1,0 +1,16 @@
+[package]
+name = "sensor_models_testkit"
+description = "Test helpers of the sensor_models crates: sample statistics for checking noise against its configuration"
+readme = "README.md"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+libm.workspace = true
+
+[lints]
+workspace = true

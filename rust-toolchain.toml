@@ -1,0 +1,5 @@
+[toolchain]
+channel = "1.100.0"
+components = ["clippy", "rustfmt"]
+# the no_std check of `just test` builds for a bare-metal Cortex-M
+targets = ["thumbv7em-none-eabihf"]
